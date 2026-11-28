@@ -3,7 +3,7 @@ import 'flag-icons/css/flag-icons.min.css';
 import ComputerIcon from '@mui/icons-material/Computer';
 import { useServerAddress } from './self-steal/useServerAddress';
 import { useEffect, useRef, useState } from 'react';
-import { Button, Checkbox, DialogActions, DialogTitle, Switch, TextField, FormControlLabel, Grid2 as Grid, Tab, Tabs, Typography } from '@mui/material';
+import { Button, Checkbox, DialogActions, DialogTitle, Switch, TextField, FormControlLabel, Grid2 as Grid, Tab, Tabs, Typography, Box } from '@mui/material';
 import seo from '../../data/self-steal-seo.json';
 import {
   GuideArticle, GuideBackLink, GuideCodeBlock as Code, GuideFaq, GuideField, GuideHeader,
@@ -181,6 +181,12 @@ function SelfStealGuide({ initial }: { initial?: SavedSetup }) {
         <Grid size={{ xs: 12, md: 6 }}><FormControlLabel label="Использовать sudo в командах" control={<Checkbox checked={sudo} onChange={e => setSudo(e.target.checked)} />} /></Grid>
         <Grid size={{ xs: 12, md: 6 }}><FormControlLabel label="Скрыть порт подписки за nginx" control={<Checkbox checked={hideSubscription} onChange={e => setHideSubscription(e.target.checked)} />} /></Grid>
       </GuideSettings>
+      <Box className="guide-dates">
+        <Grid container spacing={2} mb={4}>
+          <Grid size={{ xs: 12, md: 6 }}><Typography variant="body1" color="textSecondary">Дата: {new Date('11.27.2026').toLocaleDateString()}</Typography></Grid>
+          <Grid size={{ xs: 12, md: 6 }}><Typography variant="body1" color="textSecondary" sx={{ textAlign: { xs: 'left', md: 'right' } }}>Изменено: {new Date('11.29.2026').toLocaleDateString()}</Typography></Grid>
+        </Grid>
+      </Box>
       <GuideArticle>
         <GuideSection id="dns" steps={visibleSteps}>
           <Typography component="p">У регистратора или DNS-провайдера добавьте A-запись для домена.</Typography>
@@ -313,7 +319,11 @@ function SelfStealGuide({ initial }: { initial?: SavedSetup }) {
           <Code title={server} sudo={sudo} code={domains.map(name => `<sudo>certbot reconfigure --cert-name ${name} --authenticator webroot --webroot-path /var/www/${domain}/html --deploy-hook "systemctl reload nginx; systemctl restart x-ui"`).join('\n')} />
         </GuideSection>
         <GuideSection id="subscription" steps={visibleSteps}>
-          <Typography component="p">В разделе «Клиенты» создайте клиента, сгенерируйте идентификатор подписки и назначьте основной VLESS, XHTTP, WARP и Hysteria2. Для основного VLESS во вкладке «Учетные данные» укажите Flow = xtls-rprx-vision. {hideSubscription ? <>Включите подписку по HTTP на локальном адресе 127.0.0.1. Оставьте поля сертификата и ключа подписки пустыми. HTTPS для клиента обеспечивает Nginx. В поле «URI обратного прокси» вставьте адрес из таблицы.</> : <>В настройках панели укажите {host} как домен для ссылок подписки, выберите сертификат и ключ этого домена. Затем включите HTTPS-подписку и заполните профиль.</>}</Typography>
+          <Typography component="p">В разделе «Клиенты» создайте клиента, сгенерируйте идентификатор подписки и назначьте основной VLESS, XHTTP, WARP и Hysteria2. Для основного VLESS во вкладке «Учетные данные» укажите Flow = xtls-rprx-vision. {hideSubscription ? <>Включите подписку по HTTP на локальном адресе 127.0.0.1. В поле «URI обратного прокси» вставьте адрес из таблицы.</> : <>В настройках панели укажите {host} как домен для ссылок подписки, выберите сертификат и ключ этого домена. Затем включите HTTPS-подписку и заполните профиль.</>}</Typography>
+          {hideSubscription && <GuideAlert severity="warning" title="Оставьте поля сертификата и ключа подписки пустыми">
+            В настройках подписки 3x-ui очистите оба поля, если они уже заполнены, и сохраните настройки.
+            HTTPS принимает Nginx, а к сервису подписки он обращается по HTTP. При заполненных полях клиент может получить редирект 307 на тот же адрес.
+          </GuideAlert>}
           <GuideValues copyCells title="Профиль подписки" rows={[
             ['Название профиля', 'Self-Steal'], ...(hideSubscription ? [['IP прослушивания', '127.0.0.1'], ['URI обратного прокси', subscriptionUrl]] : [['Домен прослушивания', host]]), ['Порт подписки', p.subscription],
             ['Путь', subscriptionPath], ...(hideSubscription ? [] : [['Сертификат', `${certDir}/fullchain.pem`], ['Закрытый ключ', `${certDir}/privkey.pem`]]),
