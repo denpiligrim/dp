@@ -325,10 +325,10 @@ function SelfStealGuide({ initial }: { initial?: SavedSetup }) {
             HTTPS принимает Nginx, а к сервису подписки он обращается по HTTP. При заполненных полях клиент может получить редирект 307 на тот же адрес.
           </GuideAlert>}
           <GuideValues copyCells title="Профиль подписки" rows={[
-            ['Название профиля', 'Self-Steal'], ...(hideSubscription ? [['IP прослушивания', '127.0.0.1'], ['URI обратного прокси', subscriptionUrl]] : [['Домен прослушивания', host]]), ['Порт подписки', p.subscription],
+            ['Название профиля', 'Self-Steal'], ...(hideSubscription ? [['Прослушивание IP', '127.0.0.1'], ['URI обратного прокси', subscriptionUrl]] : [['Домен прослушивания', host]]), ['Порт подписки', p.subscription],
             ['Путь', subscriptionPath], ...(hideSubscription ? [] : [['Сертификат', `${certDir}/fullchain.pem`], ['Закрытый ключ', `${certDir}/privkey.pem`]]),
           ]} />
-          <Typography component="p">Во вкладках Happ и INCY вставьте ссылки в поле маршрутизации соответствующего приложения. Данный профиль маршрутизации открывает ресурсы из белого списка напрямую, а все остальное через ВПН.</Typography>
+          <Typography component="p">Во вкладках Happ и INCY вставьте ссылки в поле маршрутизации соответствующего приложения. Данный <Link href="https://github.com/hydraponique/roscomvpn-routing#-%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-%D0%B4%D0%BB%D1%8F-happ" target="_blank">профиль маршрутизации</Link> открывает ресурсы из белого списка напрямую, а все остальное через ВПН.</Typography>
           <Code title={panel("Маршрутизация Happ")} language="text" code={routingProfileUrl('happ')} />
           <Code title={panel("Маршрутизация INCY")} language="text" code={routingProfileUrl('incy')} />
           <Typography component="p">Сохраните настройки и скопируйте ссылку клиента. Она должна начинаться с <InlineCode>{subscriptionUrl}</InlineCode>. Откройте её в <Link href="https://github.com/happ-proxy" target="_blank">Happ</Link> или <Link href="https://github.com/INCY-DEV" target="_blank">INCY</Link>. Проверьте все четыре профиля.</Typography>
