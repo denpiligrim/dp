@@ -1,5 +1,6 @@
 {
   "url": "https://denpiligrim.ru/guides/host-front",
+  "askLink": "https://t.me/denpiligrim_web/940",
   "title": "Host-front: инструкция по настройке VPN и VLESS XHTTP | DenPiligrim",
   "description": "Пошаговый гайд по настройке HOST-фронта: VPS и shared-хостинг, DNS, SSL, .htaccess, Nginx, VLESS XHTTP в 3x-ui или Remnawave и подключение клиента.",
   "heading": "Host-front: инструкция по установке и настройке VPN",

@@ -1,5 +1,6 @@
 {
   "url": "https://denpiligrim.ru/guides/cdn-setup",
+  "askLink": "https://t.me/denpiligrim_web/979",
   "title": "CDN для VLESS XHTTP: инструкция по настройке | DenPiligrim",
   "description": "Пошаговый гайд по настройке CDN для VLESS XHTTP на примере Beget: SSL, Nginx reverse proxy, установка 3x-ui, создание CDN-ресурса и настройка инбаунда.",
   "heading": "CDN для VLESS XHTTP: инструкция по настройке",

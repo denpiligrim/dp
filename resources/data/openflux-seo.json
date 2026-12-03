@@ -1,5 +1,6 @@
 {
   "url": "https://denpiligrim.ru/guides/openflux",
+  "askLink": "https://t.me/denpiligrim_web/970",
   "title": "OpenFlux: инструкция по установке и настройке | DenPiligrim",
   "description": "Пошаговый гайд OpenFlux на русском: установка на Ubuntu и Debian, настройка сервера и клиента SOCKS5, автозапуск через systemd, обновление и решение ошибок CAPTCHA.",
   "heading": "OpenFlux: инструкция по установке и настройке",

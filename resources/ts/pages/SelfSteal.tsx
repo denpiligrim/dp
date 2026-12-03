@@ -74,6 +74,7 @@ export default function SelfSteal() {
 }
 
 function SelfStealGuide({ initial }: { initial?: SavedSetup }) {
+  const terminal = typeof navigator !== 'undefined' && /Windows NT/i.test(navigator.userAgent) ? 'PowerShell' : 'терминал';
   const [saving, setSaving] = useState(!!initial);
   const [storageError, setStorageError] = useState(false);
   const [hideSubscription, setHideSubscription] = useState(initial?.hideSubscription ?? false);
@@ -184,7 +185,7 @@ function SelfStealGuide({ initial }: { initial?: SavedSetup }) {
       <Box className="guide-dates">
         <Grid container spacing={2} mb={4}>
           <Grid size={{ xs: 12, md: 6 }}><Typography variant="body1" color="textSecondary">Дата: {new Date('11.27.2026').toLocaleDateString()}</Typography></Grid>
-          <Grid size={{ xs: 12, md: 6 }}><Typography variant="body1" color="textSecondary" sx={{ textAlign: { xs: 'left', md: 'right' } }}>Изменено: {new Date('11.29.2026').toLocaleDateString()}</Typography></Grid>
+          <Grid size={{ xs: 12, md: 6 }}><Typography variant="body1" color="textSecondary" sx={{ textAlign: { xs: 'left', md: 'right' } }}>Изменено: {new Date('12.03.2026').toLocaleDateString()}</Typography></Grid>
         </Grid>
       </Box>
       <GuideArticle>
@@ -195,7 +196,7 @@ function SelfStealGuide({ initial }: { initial?: SavedSetup }) {
           <Code title={computer} code={domains.map(name => `nslookup -type=A ${name}`).join('\n')} />
         </GuideSection>
         {relay && <GuideSection id="relay" steps={visibleSteps}>
-          <Typography component="p">Откройте SSH-сессию на промежуточном сервере.</Typography>
+          <Typography component="p">Откройте {terminal} и подключитесь к промежуточному серверу.</Typography>
           <Code title={computer} code={`ssh ${user}@${relayIp}`} />
           <Typography component="p">Запустите скрипт перенаправления на IP адрес вашего ВПН сервера:</Typography>
           <Code title={intermediate} code={relayScript(vpn.ip, publicSubscriptionPort)} sudo={sudo} onCopied={() => setSaving(true)} />
@@ -206,7 +207,7 @@ function SelfStealGuide({ initial }: { initial?: SavedSetup }) {
           <Typography component="p">Скрипт автоматически настроит перенаправление трафика с промежуточного сервера на основной с помощью правил iptables, которые будут прописаны в фаерволе. Это лучший способ, не ограничивающий скорость соединения, исключая этапы с дешифрованием трафика. Ваш трафик будет передаваться как есть в зашифрованном виде, на relay сервере не будет никаких ВПН утилит, что дает максимальную маскировку. Даже хостинг-провайдер не сможет прочитать ваш трафик!</Typography>
         </GuideSection>}
         <GuideSection id="firewall" steps={visibleSteps}>
-          <Typography component="p">Откройте отдельную SSH-сессию на основном сервере. Дальнейшие команды для сервера выполняйте в ней.</Typography>
+          <Typography component="p">Откройте {terminal} в отдельном окне и подключитесь к основному серверу. Дальнейшие команды для сервера выполняйте в этом окне.</Typography>
           <Code title={computer} code={`ssh ${user}@${vpn.ip}`} />
           <Typography component="p">Обновите пакеты и установите утилиты:</Typography>
           <Code title={server} sudo={sudo} code={'<sudo>apt update && <sudo>apt upgrade -y\n<sudo>apt install -y ufw snapd curl'} />
@@ -279,7 +280,7 @@ function SelfStealGuide({ initial }: { initial?: SavedSetup }) {
               После установки вы увидите логин, пароль и ссылку на панель управления, сохраните их.
             </Typography>
             <Typography component="p" gutterBottom>
-              Для того чтобы панель управления не была доступна публично, мы будем открывать ее через SSH туннель:
+              Откройте {terminal} в новом окне и выполните команду для доступа к панели через SSH-туннель. Оставьте окно открытым, пока работаете с панелью.
             </Typography>
             <Code title={computer} code={`ssh -p 22 -N -L 127.0.0.1:${p.panel}:127.0.0.1:${p.panel} ${user}@${vpn.ip}`} />
             <Typography component="p" gutterBottom>
@@ -334,12 +335,24 @@ function SelfStealGuide({ initial }: { initial?: SavedSetup }) {
           <Typography component="p">Сохраните настройки и скопируйте ссылку клиента. Она должна начинаться с <InlineCode>{subscriptionUrl}</InlineCode>. Откройте её в <Link href="https://github.com/happ-proxy" target="_blank">Happ</Link> или <Link href="https://github.com/INCY-DEV" target="_blank">INCY</Link>. Проверьте все четыре профиля.</Typography>
         </GuideSection>
       </GuideArticle>
-      <GuideFaq items={seo.faq} />
+      <GuideFaq title="Ответы на вопросы"
+        items={seo.faq.map(item => ({
+          question: item.question,
+          answer: <>
+            <Typography component="p">{item.answer}</Typography>
+            {item.examples?.map(({ label, externalProxy }) => <Code key={label} title={label} language="json" code={JSON.stringify({ externalProxy }, null, 2)} />)}
+            {item.note && <Typography component="p">{item.note}</Typography>}
+            {item.links?.map(link => <Typography key={link.href}><Link href={link.href}>{link.label}</Link></Typography>)}
+          </>,
+        }))}>
+      </GuideFaq>
       <GuideResources links={[
         { label: '3x-ui', href: 'https://github.com/MHSanaei/3x-ui' },
-        { label: 'Fallback в Xray', href: 'https://xtls.github.io/en/document/level-1/fallbacks-lv1.html' },
-        { label: 'Транспорт RAW', href: 'https://xtls.github.io/en/config/transports/raw.html' },
-        { label: 'Certbot', href: 'https://certbot.eff.org/instructions?ws=other&os=snap' },
+        { label: 'Xray Core', href: 'https://github.com/xtls/xray-core' },
+        { label: 'Hysteria 2', href: 'https://v2.hysteria.network/ru/docs/advanced/Full-Server-Config/' },
+        { label: 'Приложение Happ', href: 'https://github.com/happ-proxy' },
+        { label: 'Приложение INCY', href: 'https://github.com/INCY-DEV' },
+        { label: 'Профили маршрутизации', href: 'https://github.com/hydraponique/roscomvpn-routing' },
         { label: 'Гайд CDN и XHTTP', href: '/guides/cdn-setup' },
       ]} />
       <GuideSupportFooter />
