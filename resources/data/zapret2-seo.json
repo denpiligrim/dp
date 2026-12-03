@@ -1,5 +1,6 @@
 {
   "url": "https://denpiligrim.ru/guides/zapret2",
+  "askLink": "https://t.me/denpiligrim_web/1019",
   "title": "Zapret 2: установка на Windows 10/11 и OpenWrt | DenPiligrim",
   "heading": "Zapret 2: установка и настройка из официального репозитория",
   "description": "Простой гайд Zapret 2 для Windows 10/11 и OpenWrt: официальная установка, SSH, подбор стратегии blockcheck2, готовые команды, автозапуск, обновление и удаление.",

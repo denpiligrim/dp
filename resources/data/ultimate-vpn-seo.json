@@ -1,5 +1,6 @@
 {
   "url": "https://denpiligrim.ru/guides/ultimate-vpn",
+  "askLink": "https://t.me/denpiligrim_web/829",
   "title": "Свой VPN-сервер: инструкция по установке и настройке | DenPiligrim",
   "description": "Пошаговый гайд по созданию своего VPN-сервера: SSH, UFW, SSL, Nginx, 3x-ui, Hysteria2, MTProto, Amnezia VPN, подписки 3DP-MANAGER и relay-сервер.",
   "heading": "Свой VPN-сервер: пошаговая инструкция по установке и настройке",
