@@ -221,7 +221,7 @@ const Dev = () => {
               </Menu>
             </Grid>
             <Grid className="dev-promo" size={{ xs: 12, sm: 6, lg: 4, xxl: 3 }} sx={{ display: 'flex', alignItems: 'center' }}>
-              {i18n.language === 'ru' ? [<BannerHosting variant='mobile' />, <BannerBeget variant='mobile' />][Math.floor(Math.random() * 2)] : <BannerHosting variant='mobile' />}
+              <BannerHosting variant='mobile' />
             </Grid>
             {projects.length > 0 ? projects.map((project) => (
               <Grid size={{ xs: 12, sm: 6, lg: 4, xxl: 3 }} key={project.id}>

@@ -228,7 +228,7 @@ const Blog = () => {
           </Box>
         </Grid>
         <Grid size={{ xs: 12, md: 4 }} className="blog-promos">
-          {i18n.language === 'ru' ? [<BannerHosting variant='mobile' />, <BannerBeget variant='mobile' />][Math.floor(Math.random() * 2)] : <BannerHosting variant='mobile' />}
+          <BannerHosting variant='mobile' />
         </Grid>
         </>}
       </Grid>

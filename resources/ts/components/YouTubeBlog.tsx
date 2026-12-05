@@ -70,7 +70,7 @@ export default function YouTubeBlog() {
         ))}
         {!loading && <Box className="blog-read-more" textAlign="center"><Button href={channel.url} target="_blank" rel="noopener noreferrer">{t('youtubeMore')}</Button></Box>}
       </Grid>
-      <Grid size={{ xs: 12, md: 4 }} className="blog-promos">{i18n.language === 'ru' ? [<BannerHosting variant="mobile" />, <BannerBeget variant="mobile" />][Math.floor(Math.random() * 2)] : <BannerHosting variant="mobile" />}</Grid>
+      <Grid size={{ xs: 12, md: 4 }} className="blog-promos"><BannerHosting variant="mobile" /></Grid>
     </>
   );
 }
