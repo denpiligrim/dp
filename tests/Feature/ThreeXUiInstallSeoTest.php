@@ -17,7 +17,7 @@ class ThreeXUiInstallSeoTest extends TestCase
         $document = new DOMDocument();
         @$document->loadHTML('<?xml encoding="UTF-8">'.$response->getContent());
         $xpath = new DOMXPath($document);
-        $url = 'https://denpiligrim.ru/guides/3x-ui-install';
+        $url = 'https://denpiligrim.com/guides/3x-ui-install';
 
         $this->assertSame(1, $xpath->query('//head/title')->length);
         $this->assertStringContainsString('Установка 3x-ui', $xpath->evaluate('string(//head/title)'));
@@ -56,6 +56,6 @@ class ThreeXUiInstallSeoTest extends TestCase
         $document->load(public_path('sitemap.xml'));
         $xpath = new DOMXPath($document);
         $xpath->registerNamespace('s', 'http://www.sitemaps.org/schemas/sitemap/0.9');
-        $this->assertSame(1, $xpath->query('//s:loc[text()="https://denpiligrim.ru/guides/3x-ui-install"]')->length);
+        $this->assertSame(1, $xpath->query('//s:loc[text()="https://denpiligrim.com/guides/3x-ui-install"]')->length);
     }
 }

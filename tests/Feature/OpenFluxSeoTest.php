@@ -22,7 +22,7 @@ class OpenFluxSeoTest extends TestCase
         $this->assertStringContainsString('OpenFlux', $xpath->evaluate('string(//head/title)'));
         $this->assertSame(1, $xpath->query('//meta[@name="description"]')->length);
         $this->assertSame(1, $xpath->query('//link[@rel="canonical"]')->length);
-        $this->assertSame('https://denpiligrim.ru/guides/openflux', $xpath->evaluate('string(//link[@rel="canonical"]/@href)'));
+        $this->assertSame('https://denpiligrim.com/guides/openflux', $xpath->evaluate('string(//link[@rel="canonical"]/@href)'));
         $this->assertSame('article', $xpath->evaluate('string(//meta[@property="og:type"]/@content)'));
         $this->assertSame('ru', $xpath->evaluate('string(/html/@lang)'));
         $this->assertSame(1, $xpath->query('//h1')->length);

@@ -139,7 +139,7 @@
         "postalCode": "94043",
         "streetAddress": "1600 Amphitheatre Pkwy, Mountain View, CA 94043"
       },
-      "email": "info@denpiligrim.ru",
+      "email": "info@denpiligrim.com",
       "faxNumber": "+79999999999",
       "name": "DenPiligrim",
       "telephone": "+79999999999"

@@ -60,6 +60,6 @@ class Zapret2SeoTest extends TestCase
         $document->load(public_path('sitemap.xml'));
         $xpath = new DOMXPath($document);
         $xpath->registerNamespace('s', 'http://www.sitemaps.org/schemas/sitemap/0.9');
-        $this->assertSame(1, $xpath->query('//s:loc[text()="https://denpiligrim.ru/guides/zapret2"]')->length);
+        $this->assertSame(1, $xpath->query('//s:loc[text()="https://denpiligrim.com/guides/zapret2"]')->length);
     }
 }
