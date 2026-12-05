@@ -1,5 +1,5 @@
 {
-  "url": "https://denpiligrim.ru/guides/naive-proxy",
+  "url": "https://denpiligrim.com/guides/naive-proxy",
   "askLink": "https://t.me/denpiligrim_web/853",
   "title": "NaiveProxy: инструкция по установке и настройке | DenPiligrim",
   "description": "Пошаговый гайд NaiveProxy на русском: домен и сервер, установка Caddy, настройка прокси, подключение клиента по HTTPS или QUIC и промежуточный relay-сервер.",

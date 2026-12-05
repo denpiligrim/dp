@@ -17,7 +17,7 @@ class CdnSelectelSeoTest extends TestCase
         $document = new DOMDocument();
         @$document->loadHTML('<?xml encoding="UTF-8">'.$response->getContent());
         $xpath = new DOMXPath($document);
-        $url = 'https://denpiligrim.ru/guides/cdn-selectel';
+        $url = 'https://denpiligrim.com/guides/cdn-selectel';
 
         $this->assertSame(1, $xpath->query('//head/title')->length);
         $this->assertStringContainsString('CDN Selectel', $xpath->evaluate('string(//head/title)'));
@@ -55,6 +55,6 @@ class CdnSelectelSeoTest extends TestCase
         $document->load(public_path('sitemap.xml'));
         $xpath = new DOMXPath($document);
         $xpath->registerNamespace('s', 'http://www.sitemaps.org/schemas/sitemap/0.9');
-        $this->assertSame(1, $xpath->query('//s:loc[text()="https://denpiligrim.ru/guides/cdn-selectel"]')->length);
+        $this->assertSame(1, $xpath->query('//s:loc[text()="https://denpiligrim.com/guides/cdn-selectel"]')->length);
     }
 }

@@ -25,7 +25,7 @@ class HomeV2SeoTest extends TestCase
         $this->assertSame(1, $xpath->query('//meta[@name="robots"]')->length);
         $this->assertSame('index, follow', $xpath->evaluate('string(//meta[@name="robots"]/@content)'));
         $this->assertSame(1, $xpath->query('//link[@rel="canonical"]')->length);
-        $this->assertSame('https://denpiligrim.ru/', $seo['url']);
+        $this->assertSame('https://denpiligrim.com/', $seo['url']);
         $this->assertSame($seo['url'], $xpath->evaluate('string(//link[@rel="canonical"]/@href)'));
         $this->assertSame($seo['url'], $xpath->evaluate('string(//meta[@property="og:url"]/@content)'));
         $this->assertSame($seo['title'], $xpath->evaluate('string(//meta[@property="og:title"]/@content)'));
@@ -56,7 +56,7 @@ class HomeV2SeoTest extends TestCase
         $this->assertEqualsCanonicalizing(['Person', 'WebSite', 'WebPage'], array_keys($nodes));
         $this->assertEqualsCanonicalizing(array_values($seo['socials']), $nodes['Person']['sameAs']);
         $this->assertSame($seo['url'], $nodes['WebPage']['url']);
-        $this->assertSame('https://denpiligrim.ru/#webpage', $nodes['WebPage']['@id']);
+        $this->assertSame('https://denpiligrim.com/#webpage', $nodes['WebPage']['@id']);
         $this->assertSame($nodes['Person']['@id'], $nodes['WebPage']['author']['@id']);
         $this->assertSame($nodes['WebSite']['@id'], $nodes['WebPage']['isPartOf']['@id']);
     }

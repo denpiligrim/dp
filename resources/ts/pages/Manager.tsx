@@ -129,7 +129,7 @@ const Manager = () => {
                   "@type": "ListItem",
                   "position": 1,
                   "name": "Homepage",
-                  "item": "https://denpiligrim.ru/"
+                  "item": "https://denpiligrim.com/"
                 },
                 {
                   "@type": "ListItem",
@@ -158,7 +158,7 @@ const Manager = () => {
               pb: 6,
               borderRadius: '15px',
               borderBottom: '1px solid rgba(255, 255, 255, 0.12)',
-              backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url(https://denpiligrim.ru/storage/images/3dp-manager.png)',
+              backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url(https://denpiligrim.com/storage/images/3dp-manager.png)',
               backgroundSize: 'cover',
               backgroundPosition: 'center',
               minHeight: '400px',

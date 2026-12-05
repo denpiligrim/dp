@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://denpiligrim.ru/sitemap.xml
-Host: denpiligrim.ru
+Sitemap: https://denpiligrim.com/sitemap.xml
+Host: denpiligrim.com

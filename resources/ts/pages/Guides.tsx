@@ -22,14 +22,14 @@ export default function Guides() {
         <meta name="twitter:description" content={guides.description} />
         <script type="application/ld+json">{JSON.stringify({
           '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Главная', item: 'https://denpiligrim.ru/' },
+            { '@type': 'ListItem', position: 1, name: 'Главная', item: 'https://denpiligrim.com/' },
             { '@type': 'ListItem', position: 2, name: guides.heading, item: guides.url },
           ],
         })}</script>
         <script type="application/ld+json">{JSON.stringify({
           '@context': 'https://schema.org', '@type': 'ItemList', name: guides.heading,
           itemListElement: guides.items.map((guide, index) => ({
-            '@type': 'ListItem', position: index + 1, name: guide.title, url: `https://denpiligrim.ru${guide.to}`,
+            '@type': 'ListItem', position: index + 1, name: guide.title, url: `https://denpiligrim.com${guide.to}`,
           })),
         })}</script>
       </Helmet>

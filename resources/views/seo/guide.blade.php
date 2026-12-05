@@ -8,7 +8,7 @@
 <meta property="og:url" content="{{ $seo['url'] }}" data-react-helmet="true" />
 <meta property="og:title" content="{{ $seo['title'] }}" data-react-helmet="true" />
 <meta property="og:description" content="{{ $seo['description'] }}" data-react-helmet="true" />
-<meta property="og:image" content="https://denpiligrim.ru/storage/images/preview.webp" />
+<meta property="og:image" content="https://denpiligrim.com/storage/images/preview.webp" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" data-react-helmet="true" />
@@ -22,7 +22,7 @@
   'description' => $seo['description'],
   'mainEntityOfPage' => $seo['url'],
   'inLanguage' => 'ru-RU',
-  'author' => ['@type' => 'Person', 'name' => 'DenPiligrim', 'url' => 'https://denpiligrim.ru/'],
+  'author' => ['@type' => 'Person', 'name' => 'DenPiligrim', 'url' => 'https://denpiligrim.com/'],
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}
 </script>
 <script type="application/ld+json" data-react-helmet="true">
@@ -30,8 +30,8 @@
   '@context' => 'https://schema.org',
   '@type' => 'BreadcrumbList',
   'itemListElement' => [
-    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Главная', 'item' => 'https://denpiligrim.ru/'],
-    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Гайды и инструкции', 'item' => 'https://denpiligrim.ru/guides'],
+    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Главная', 'item' => 'https://denpiligrim.com/'],
+    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Гайды и инструкции', 'item' => 'https://denpiligrim.com/guides'],
     ['@type' => 'ListItem', 'position' => 3, 'name' => $breadcrumbName, 'item' => $seo['url']],
   ],
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}

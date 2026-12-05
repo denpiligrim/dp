@@ -17,7 +17,7 @@ class HostFrontSeoTest extends TestCase
         $document = new DOMDocument();
         @$document->loadHTML('<?xml encoding="UTF-8">'.$response->getContent());
         $xpath = new DOMXPath($document);
-        $url = 'https://denpiligrim.ru/guides/host-front';
+        $url = 'https://denpiligrim.com/guides/host-front';
 
         $this->assertSame(1, $xpath->query('//head/title')->length);
         $this->assertStringContainsString('Host-front', $xpath->evaluate('string(//head/title)'));
@@ -56,6 +56,6 @@ class HostFrontSeoTest extends TestCase
         $document->load(public_path('sitemap.xml'));
         $xpath = new DOMXPath($document);
         $xpath->registerNamespace('s', 'http://www.sitemaps.org/schemas/sitemap/0.9');
-        $this->assertSame(1, $xpath->query('//s:loc[text()="https://denpiligrim.ru/guides/host-front"]')->length);
+        $this->assertSame(1, $xpath->query('//s:loc[text()="https://denpiligrim.com/guides/host-front"]')->length);
     }
 }

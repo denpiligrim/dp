@@ -1,5 +1,5 @@
 {
-  "url": "https://denpiligrim.ru/guides/self-steal",
+  "url": "https://denpiligrim.com/guides/self-steal",
   "askLink": "https://t.me/denpiligrim_web/1027",
   "title": "Self-Steal VPN-сервер на 3x-ui — пошаговый гайд | DenPiligrim",
   "heading": "Self-Steal: свой VPN-сервер на 3x-ui",
@@ -34,7 +34,7 @@
     {
       "question": "Провайдер заблокировал IP relay-сервера. Что делать?",
       "answer": "Если хостер позволяет, смените IP российского сервера и обновите A-запись домена relay. Обычно на саму настройку уходит около трёх минут. Если сменить IP нельзя, создайте новый российский сервер, выполните на нём команду перенаправления на основной VPN-сервер из шага 2 и обновите A-запись relay. Это занимает ориентировочно пять минут. Время, через которое клиенты увидят новый адрес, зависит от TTL записи и кеша DNS.",
-      "links": [{ "label": "Шаг 2. Перенаправление на relay-сервере", "href": "https://denpiligrim.ru/guides/self-steal#relay" }]
+      "links": [{ "label": "Шаг 2. Перенаправление на relay-сервере", "href": "https://denpiligrim.com/guides/self-steal#relay" }]
     },
     {
       "question": "Хостинг-провайдер заблокировал IP основного сервера. Что делать?",

@@ -136,7 +136,7 @@ const Dev = () => {
                   "@type": "ListItem",
                   "position": 1,
                   "name": "Homepage",
-                  "item": "https://denpiligrim.ru/"
+                  "item": "https://denpiligrim.com/"
                 },
                 {
                   "@type": "ListItem",

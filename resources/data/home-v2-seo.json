@@ -1,10 +1,10 @@
 {
   "title": "DenPiligrim — обход блокировок, гайды и технические лайфхаки",
   "description": "Полезные гайды DenPiligrim: обход блокировок, настройка VPN и прокси, технические лайфхаки и криптовалюта. Инструкции на сайте, видео на YouTube и Telegram-блог.",
-  "url": "https://denpiligrim.ru/",
+  "url": "https://denpiligrim.com/",
   "heading": "Технологии понятнее. Интернет свободнее.",
   "intro": "Привет, я DenPiligrim. Делюсь полезными гайдами по обходу блокировок, техническими лайфхаками и опытом в криптовалюте. Разбираюсь сам — и показываю, как всё устроено.",
-  "image": "https://denpiligrim.ru/social/home-v2-preview.png",
+  "image": "https://denpiligrim.com/social/home-v2-preview.png",
   "socials": {
     "youtube": "https://www.youtube.com/@denpiligrim",
     "telegram": "https://t.me/denpiligrim_web"
@@ -57,9 +57,9 @@
     "@graph": [
       {
         "@type": "Person",
-        "@id": "https://denpiligrim.ru/#person",
+        "@id": "https://denpiligrim.com/#person",
         "name": "DenPiligrim",
-        "url": "https://denpiligrim.ru/",
+        "url": "https://denpiligrim.com/",
         "sameAs": [
           "https://www.youtube.com/@denpiligrim",
           "https://t.me/denpiligrim_web"
@@ -68,22 +68,22 @@
       },
       {
         "@type": "WebSite",
-        "@id": "https://denpiligrim.ru/#website",
-        "url": "https://denpiligrim.ru/",
+        "@id": "https://denpiligrim.com/#website",
+        "url": "https://denpiligrim.com/",
         "name": "DenPiligrim",
         "inLanguage": "ru",
-        "publisher": {"@id": "https://denpiligrim.ru/#person"}
+        "publisher": {"@id": "https://denpiligrim.com/#person"}
       },
       {
         "@type": "WebPage",
-        "@id": "https://denpiligrim.ru/#webpage",
-        "url": "https://denpiligrim.ru/",
+        "@id": "https://denpiligrim.com/#webpage",
+        "url": "https://denpiligrim.com/",
         "name": "DenPiligrim — обход блокировок, гайды и технические лайфхаки",
         "description": "Полезные гайды DenPiligrim: обход блокировок, настройка VPN и прокси, технические лайфхаки и криптовалюта. Инструкции на сайте, видео на YouTube и Telegram-блог.",
         "inLanguage": "ru",
-        "isPartOf": {"@id": "https://denpiligrim.ru/#website"},
-        "about": {"@id": "https://denpiligrim.ru/#person"},
-        "author": {"@id": "https://denpiligrim.ru/#person"}
+        "isPartOf": {"@id": "https://denpiligrim.com/#website"},
+        "about": {"@id": "https://denpiligrim.com/#person"},
+        "author": {"@id": "https://denpiligrim.com/#person"}
       }
     ]
   }
