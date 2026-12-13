@@ -22,17 +22,17 @@ SyntaxHighlighter.alias('apacheconf', 'apache');
 
 const CodeBlock = ({ code, language = 'bash', copy = true, mb = 4, sudo = false, customStyle = {}, onCopied }: { code: string, language?: string, copy?: boolean, mb?: number, sudo?: boolean, customStyle?: React.CSSProperties, onCopied?: () => void }) => {
   const [copied, setCopied] = useState(false);
-  const errors = useGuideErrors();
+  // const errors = useGuideErrors();
 
   const handleCopy = async () => {
-    if (errors.length) return;
+    // if (errors.length) return;
     try { await navigator.clipboard.writeText(code); } catch { return; }
     onCopied?.();
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
-  if (errors.length) return null;
+  // if (errors.length) return null;
   if (code.includes('<sudo>')) {
     if (sudo) {
       code = code.replaceAll("<sudo>", "sudo ");
