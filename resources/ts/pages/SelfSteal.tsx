@@ -23,6 +23,7 @@ import InlineCode from '../components/InlineCode';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import Link from '@mui/material/Link';
+import { perAppProfile } from '../components/guides/perAppProfile';
 
 const connections = {
   xhttp: 'VLESS XHTTP', warp: 'VLESS WARP', hy2: 'Hysteria2',
@@ -329,9 +330,11 @@ function SelfStealGuide({ initial }: { initial?: SavedSetup }) {
             ['Название профиля', 'Self-Steal'], ...(hideSubscription ? [['Прослушивание IP', '127.0.0.1'], ['URI обратного прокси', subscriptionUrl]] : [['Домен прослушивания', host]]), ['Порт подписки', p.subscription],
             ['Путь', subscriptionPath], ...(hideSubscription ? [] : [['Сертификат', `${certDir}/fullchain.pem`], ['Закрытый ключ', `${certDir}/privkey.pem`]]),
           ]} />
-          <Typography component="p">Во вкладках Happ и INCY вставьте ссылки в поле маршрутизации соответствующего приложения. Данный <Link href="https://github.com/hydraponique/roscomvpn-routing#-%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-%D0%B4%D0%BB%D1%8F-happ" target="_blank">профиль маршрутизации</Link> открывает ресурсы из белого списка напрямую, а все остальное через ВПН.</Typography>
+          <Typography component="p">Во вкладках Happ и INCY вставьте ссылки в поле маршрутизации соответствующего приложения. Данный <Link href="https://github.com/hydraponique/roscomvpn-routing#-%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-%D0%B4%D0%BB%D1%8F-happ" target="_blank">профиль маршрутизации</Link> открывает российские ресурсы напрямую, а все остальное через ВПН, также блокирует рекламу и экономит трафик при подключении к игровым серверам.</Typography>
           <Code title={panel("Маршрутизация Happ")} language="text" code={routingProfileUrl('happ')} />
           <Code title={panel("Маршрутизация INCY")} language="text" code={routingProfileUrl('incy')} />
+          <Typography component="p">Также вы можете дополнительно назначить, какие приложения на Android будут идти в обход ВПН, включив параметр Прокси для приложений (Обход) во вкладке Happ и Режим per-app (Обход) во вкладке INCY. Укажите приложения, которые будут работать без ВПН (в списке основные рос. приложения):</Typography>
+          <Code title={panel("Названия пакетов Android приложений")} language="text" code={perAppProfile()} />
           <Typography component="p">Сохраните настройки и скопируйте ссылку клиента. Она должна начинаться с <InlineCode>{subscriptionUrl}</InlineCode>. Откройте её в <Link href="https://github.com/happ-proxy" target="_blank">Happ</Link> или <Link href="https://github.com/INCY-DEV" target="_blank">INCY</Link>. Проверьте все четыре профиля.</Typography>
         </GuideSection>
       </GuideArticle>

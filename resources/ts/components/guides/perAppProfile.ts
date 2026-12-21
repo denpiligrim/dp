@@ -1,0 +1,4 @@
+export function perAppProfile() {
+  let packages = 'com.avito.android,com.idamob.tinkoff.android,com.uma.musicvk,com.vk.vkvideo,com.vkontakte.android,com.wildberries.ru,com.yandex.browser,com.yandex.searchapp,ru.alfabank.mobile.android,ru.beru.android,ru.dublgis.dgismobile,ru.foodfox.client,ru.kinopoisk,ru.mail.mailapp,ru.megafon.mlk,ru.megamarket.marketplace,ru.mts.mymts,ru.nspk.mirpay,ru.ok.android,ru.oneme.app,ru.ozon.app.android,ru.rostel,ru.rutube.app,ru.sbcs.store,ru.sberbankmobile,ru.tander.magnit,ru.vk.store,ru.vtb24.mobilebanking.android,ru.yandex.disk,ru.yandex.music,ru.yandex.taxi,ru.yandex.yandexmaps,ru.zen.android';
+  return packages;
+}
