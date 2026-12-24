@@ -22,6 +22,9 @@ class ThreeXUiInstallSeoTest extends TestCase
         $this->assertSame(1, $xpath->query('//head/title')->length);
         $this->assertStringContainsString('Установка 3x-ui', $xpath->evaluate('string(//head/title)'));
         $this->assertSame(1, $xpath->query('//meta[@name="description"]')->length);
+        $description = $xpath->evaluate('string(//meta[@name="description"]/@content)');
+        $this->assertNotSame('', trim($description));
+        $this->assertSame($description, $xpath->evaluate('string(//meta[@property="og:description"]/@content)'));
         $this->assertSame(1, $xpath->query('//link[@rel="canonical"]')->length);
         $this->assertSame($url, $xpath->evaluate('string(//link[@rel="canonical"]/@href)'));
         $this->assertSame($url, $xpath->evaluate('string(//meta[@property="og:url"]/@content)'));
